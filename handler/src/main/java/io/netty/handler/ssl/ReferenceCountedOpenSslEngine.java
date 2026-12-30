@@ -2269,6 +2269,14 @@ public class ReferenceCountedOpenSslEngine extends SSLEngine implements Referenc
         return endPointIdentificationAlgorithm != null && !endPointIdentificationAlgorithm.isEmpty();
     }
 
+    /**
+     * Returns the endpoint identification algorithm that was configured for this engine if endpoint identification
+     * (hostname verification) is enabled, {@code null} otherwise.
+     */
+    final synchronized String endPointIdentificationAlgorithmIfEnabled() {
+        return isEndPointVerificationEnabled(endpointIdentificationAlgorithm) ? endpointIdentificationAlgorithm : null;
+    }
+
     private boolean isDestroyed() {
         return destroyed;
     }
